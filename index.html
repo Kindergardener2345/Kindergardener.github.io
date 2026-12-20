@@ -106,27 +106,27 @@
       padding-left: 26px;
     }
 
-    /* SECRET LIBRARY */
-    .library-container {
+    /* GAME HUB */
+    .games-container {
       display: none;
       width: 100%;
-      max-width: 780px;
+      max-width: 900px;
       background: #1c1c1f;
       border-radius: 20px;
       padding: 28px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
-    .library-header {
+    .games-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       gap: 12px;
       flex-wrap: wrap;
     }
 
-    .library-header h1 {
+    .games-header h1 {
       font-size: 1.6rem;
       color: #f4f4f5;
     }
@@ -149,23 +149,8 @@
       background: #52525b;
     }
 
-    .btn-add {
-      background: #f59e0b;
-      color: #121214;
-    }
-
-    .btn-add:hover {
-      background: #fbbf24;
-    }
-
-    .library-controls {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    input, textarea {
+    .search-input {
+      width: 100%;
       background: #121214;
       border: 1px solid #3f3f46;
       color: #f4f4f5;
@@ -173,93 +158,61 @@
       padding: 10px 14px;
       font-size: 0.95rem;
       outline: none;
+      margin-bottom: 20px;
     }
 
-    input:focus, textarea:focus {
+    .search-input:focus {
       border-color: #f59e0b;
     }
 
-    .search-input {
-      flex: 1;
-      min-width: 200px;
-    }
-
-    .add-form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 24px;
-      background: #151518;
-      padding: 16px;
-      border-radius: 14px;
-    }
-
-    .add-form textarea {
-      grid-column: span 2;
-      resize: vertical;
-      min-height: 70px;
-    }
-
-    .add-form button {
-      grid-column: span 2;
-    }
-
-    .book-grid {
+    .game-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 14px;
     }
 
-    .book-card {
+    .game-card {
       background: #27272a;
       border-radius: 14px;
-      padding: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      border: 1px solid #3f3f46;
     }
 
-    .book-card h3 {
+    .game-card h3 {
       font-size: 1.05rem;
       color: #fbbf24;
-      margin-bottom: 4px;
     }
 
-    .book-author {
+    .game-tag {
+      font-size: 0.8rem;
+      color: #a1a1aa;
+    }
+
+    .btn-play {
+      background: #f59e0b;
+      color: #121214;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-play:hover {
+      background: #fbbf24;
+    }
+
+    .notice {
+      margin-top: 16px;
       font-size: 0.85rem;
       color: #a1a1aa;
-      margin-bottom: 8px;
-    }
-
-    .book-notes {
-      font-size: 0.9rem;
-      color: #e4e4e7;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-
-    .btn-delete {
-      align-self: flex-end;
-      background: transparent;
-      color: #f87171;
-      border: 1px solid #f87171;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .btn-delete:hover {
-      background: #f87171;
-      color: #121214;
-    }
-
-    .empty {
-      color: #71717a;
       text-align: center;
-      padding: 20px;
-      grid-column: 1 / -1;
     }
   </style>
 </head>
@@ -298,31 +251,23 @@
     </div>
   </div>
 
-  <!-- SECRET LIBRARY VIEW -->
-  <div class="library-container" id="libraryView">
-    <div class="library-header">
-      <h1>My Library</h1>
-      <button class="btn btn-lock" onclick="lockLibrary()">Back to Calculator</button>
+  <!-- GAME HUB VIEW -->
+  <div class="games-container" id="gamesView">
+    <div class="games-header">
+      <h1>Game Hub</h1>
+      <button class="btn btn-lock" onclick="lockGames()">Back to Calculator</button>
     </div>
 
-    <div class="library-controls">
-      <input
-        type="text"
-        class="search-input"
-        id="searchInput"
-        placeholder="Search by title, author, or note..."
-        oninput="renderBooks()"
-      />
-    </div>
+    <input
+      type="text"
+      class="search-input"
+      id="searchInput"
+      placeholder="Search games..."
+      oninput="renderGames()"
+    />
 
-    <div class="add-form">
-      <input type="text" id="bookTitle" placeholder="Title (e.g., Dune)" />
-      <input type="text" id="bookAuthor" placeholder="Author or Category" />
-      <textarea id="bookNotes" placeholder="Notes, links, or description..."></textarea>
-      <button class="btn btn-add" onclick="addBook()">+ Add to Library</button>
-    </div>
-
-    <div class="book-grid" id="bookGrid"></div>
+    <div class="game-grid" id="gameGrid"></div>
+    <p class="notice">Click any game card to view its placeholder launcher. Edit the <code>games</code> list in the code to customize titles, tags, or your own links.</p>
   </div>
 
   <script>
@@ -333,7 +278,21 @@
     const displayEl = document.getElementById("display");
     const historyEl = document.getElementById("history");
     const calcView = document.getElementById("calculatorView");
-    const libraryView = document.getElementById("libraryView");
+    const gamesView = document.getElementById("gamesView");
+
+    const games = [
+      { title: "Pokémon FireRed", tag: "GBA Classic", url: "" },
+      { title: "Pokémon LeafGreen", tag: "GBA Classic", url: "" },
+      { title: "Pokémon Emerald", tag: "GBA Classic", url: "" },
+      { title: "Pokémon Team Rocket (Dragonsden Version)", tag: "ROM Hack", url: "" },
+      { title: "Pokémon Unbound", tag: "ROM Hack", url: "" },
+      { title: "Pokémon Glazed", tag: "ROM Hack", url: "" },
+      { title: "Pokémon Quetzal", tag: "ROM Hack", url: "" },
+      { title: "Pokémon Ruby", tag: "GBA Classic", url: "" },
+      { title: "Pokémon Sapphire", tag: "GBA Classic", url: "" },
+      { title: "Pokémon Petalburg Dynasty", tag: "Fan Project", url: "" },
+      { title: "Pokémon This Gym of Mine", tag: "Fan Game", url: "" }
+    ];
 
     function updateDisplay() {
       displayEl.textContent = current;
@@ -341,12 +300,11 @@
     }
 
     function appendNum(num) {
-      // Track last 4 digits pressed for the secret code
       if (num >= "0" && num <= "9") {
         secretBuffer = (secretBuffer + num).slice(-4);
         if (secretBuffer === "0000") {
           secretBuffer = "";
-          openLibrary();
+          openGames();
           return;
         }
       } else {
@@ -404,110 +362,52 @@
       }
     }
 
-    function openLibrary() {
+    function openGames() {
       calcView.style.display = "none";
-      libraryView.style.display = "block";
-      document.title = "Library";
-      renderBooks();
+      gamesView.style.display = "block";
+      document.title = "Game Hub";
+      renderGames();
     }
 
-    function lockLibrary() {
-      libraryView.style.display = "none";
+    function lockGames() {
+      gamesView.style.display = "none";
       calcView.style.display = "block";
       document.title = "Calculator";
       clearAll();
     }
 
-    // LIBRARY STORAGE (saved in your browser's localStorage)
-    const defaultBooks = [
-      {
-        title: "Welcome to Your Library",
-        author: "Getting Started",
-        notes: "Add your own books, notes, or links using the form above. Everything saves in your browser!"
-      }
-    ];
-
-    function getBooks() {
-      const saved = localStorage.getItem("secret_calc_library");
-      return saved ? JSON.parse(saved) : defaultBooks;
-    }
-
-    function saveBooks(books) {
-      localStorage.setItem("secret_calc_library", JSON.stringify(books));
-    }
-
-    function addBook() {
-      const title = document.getElementById("bookTitle").value.trim();
-      const author = document.getElementById("bookAuthor").value.trim();
-      const notes = document.getElementById("bookNotes").value.trim();
-
-      if (!title) {
-        alert("Please enter a title.");
-        return;
-      }
-
-      const books = getBooks();
-      books.unshift({
-        title,
-        author: author || "Unknown",
-        notes: notes || ""
-      });
-      saveBooks(books);
-
-      document.getElementById("bookTitle").value = "";
-      document.getElementById("bookAuthor").value = "";
-      document.getElementById("bookNotes").value = "";
-      renderBooks();
-    }
-
-    function deleteBook(index) {
-      const books = getBooks();
-      books.splice(index, 1);
-      saveBooks(books);
-      renderBooks();
-    }
-
-    function renderBooks() {
+    function renderGames() {
       const query = document.getElementById("searchInput").value.toLowerCase();
-      const grid = document.getElementById("bookGrid");
-      const books = getBooks();
-
+      const grid = document.getElementById("gameGrid");
       grid.innerHTML = "";
 
-      const filtered = books
-        .map((book, index) => ({ book, index }))
-        .filter(({ book }) =>
-          book.title.toLowerCase().includes(query) ||
-          book.author.toLowerCase().includes(query) ||
-          book.notes.toLowerCase().includes(query)
-        );
+      const filtered = games.filter(g =>
+        g.title.toLowerCase().includes(query) ||
+        g.tag.toLowerCase().includes(query)
+      );
 
-      if (filtered.length === 0) {
-        grid.innerHTML = '<div class="empty">No items found.</div>';
-        return;
-      }
-
-      filtered.forEach(({ book, index }) => {
+      filtered.forEach(game => {
         const card = document.createElement("div");
-        card.className = "book-card";
+        card.className = "game-card";
         card.innerHTML = `
           <div>
-            <h3>${escapeHtml(book.title)}</h3>
-            <div class="book-author">${escapeHtml(book.author)}</div>
-            <div class="book-notes">${escapeHtml(book.notes)}</div>
+            <h3>${game.title}</h3>
+            <div class="game-tag">${game.tag}</div>
           </div>
-          <button class="btn-delete" onclick="deleteBook(${index})">Delete</button>
+          <button class="btn-play" onclick="openGame('${game.title.replace(/'/g, "\\'")}', '${game.url}')">
+            Open
+          </button>
         `;
         grid.appendChild(card);
       });
     }
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function openGame(title, url) {
+      if (url) {
+        window.open(url, "_blank");
+      } else {
+        alert(title + " is listed in your Game Hub! No file or link has been attached yet.");
+      }
     }
   </script>
 </body>
